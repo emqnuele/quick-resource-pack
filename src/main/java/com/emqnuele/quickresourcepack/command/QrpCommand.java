@@ -16,17 +16,19 @@ import com.emqnuele.quickresourcepack.ui.WheelScreen;
 import com.emqnuele.quickresourcepack.compat.ScreenCompat;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.suggestion.Suggestions;
+import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 
 /** {@code /qrp}: everything the keys do, scriptable and reachable without binding anything. */
 public final class QrpCommand {
@@ -44,9 +46,21 @@ public final class QrpCommand {
                         .then(ClientCommands.literal("where").executes(QrpCommand::where))
                         .then(ClientCommands.literal("toggle")
                                 .then(ClientCommands.argument("slot", StringArgumentType.greedyString())
-                                        .suggests((c, builder) -> SharedSuggestionProvider.suggest(
-                                                ConfigStore.get().slots.stream().map(SlotNames::plain), builder))
+                                        .suggests((c, builder) -> suggestSlots(builder))
                                         .executes(QrpCommand::toggle)))));
+    }
+
+    // vanilla's suggestion helpers became server-only in 26.4, and client commands never reach the server
+    private static CompletableFuture<Suggestions> suggestSlots(SuggestionsBuilder builder) {
+        String typed = builder.getRemainingLowerCase();
+        for (Slot slot : ConfigStore.get().slots) {
+            String name = SlotNames.plain(slot);
+            String lower = name.toLowerCase(Locale.ROOT);
+            if (lower.startsWith(typed) || lower.contains(" " + typed)) {
+                builder.suggest(name);
+            }
+        }
+        return builder.buildFuture();
     }
 
     private static int openLater(Minecraft client, Runnable action) {

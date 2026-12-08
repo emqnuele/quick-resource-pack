@@ -4,7 +4,6 @@ import com.emqnuele.quickresourcepack.QuickResourcePackMod;
 import com.emqnuele.quickresourcepack.compat.PackCompat;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.util.Util;
@@ -55,7 +54,7 @@ public final class PackIcons {
         Minecraft minecraft = Minecraft.getInstance();
         for (Identifier icon : LOADED.values()) {
             if (!icon.equals(UNKNOWN)) {
-                minecraft.getTextureManager().release(icon);
+                PackCompat.releaseTexture(minecraft.getTextureManager(), icon);
             }
         }
         LOADED.clear();
@@ -83,7 +82,7 @@ public final class PackIcons {
             }
             Identifier location = Identifier.fromNamespaceAndPath(QuickResourcePackMod.ASSET_NAMESPACE,
                     "pack_icon/" + digest(packId));
-            minecraft.getTextureManager().register(location, new DynamicTexture(location::toString, image));
+            PackCompat.registerTexture(minecraft.getTextureManager(), location, image);
             return location;
         } catch (Exception e) {
             QuickResourcePackMod.LOGGER.warn("Failed to load icon from pack {}", packId, e);

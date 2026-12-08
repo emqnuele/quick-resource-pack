@@ -1,6 +1,7 @@
 package com.emqnuele.quickresourcepack;
 
 import com.emqnuele.quickresourcepack.command.QrpCommand;
+import com.emqnuele.quickresourcepack.compat.DrawCompat;
 import com.emqnuele.quickresourcepack.config.ConfigStore;
 import com.emqnuele.quickresourcepack.core.config.QrpConfig;
 import com.emqnuele.quickresourcepack.core.config.Slot;
@@ -35,10 +36,10 @@ public class QuickResourcePackMod implements ClientModInitializer {
         QrpCommand.register();
         PackScreenHook.register();
 
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(ASSET_NAMESPACE, "hud"), (graphics, delta) -> {
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(ASSET_NAMESPACE, "hud"), DrawCompat.hud(graphics -> {
             InputRouter.frame();
             ActivePacksHud.render(graphics);
-        });
+        }));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             InputRouter.tick(client);

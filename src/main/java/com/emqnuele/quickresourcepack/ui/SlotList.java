@@ -1,5 +1,7 @@
 package com.emqnuele.quickresourcepack.ui;
 
+import com.emqnuele.quickresourcepack.compat.CompatContainerEntry;
+import com.emqnuele.quickresourcepack.compat.DrawCompat;
 import com.emqnuele.quickresourcepack.config.ConfigStore;
 import com.emqnuele.quickresourcepack.core.config.QrpConfig;
 import com.emqnuele.quickresourcepack.core.config.Slot;
@@ -48,7 +50,7 @@ final class SlotList extends ContainerObjectSelectionList<SlotList.Entry> {
         return 340;
     }
 
-    final class Entry extends ContainerObjectSelectionList.Entry<Entry> {
+    final class Entry extends CompatContainerEntry<Entry> {
         private final Slot slot;
         private final boolean active;
         private final boolean primary;
@@ -72,7 +74,7 @@ final class SlotList extends ContainerObjectSelectionList<SlotList.Entry> {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor g, int mouseX, int mouseY, boolean hovered, float a) {
+        protected void drawContent(GuiGraphicsExtractor g, int mouseX, int mouseY, boolean hovered, float a) {
             var font = minecraft.font;
             int x = getContentX();
             int y = getContentY();
@@ -112,8 +114,8 @@ final class SlotList extends ContainerObjectSelectionList<SlotList.Entry> {
             }
             g.text(font, Paint.ellipsize(font, state.getString(), maxWidth), textX, y + 23, color, true);
 
-            keyButton.extractRenderState(g, mouseX, mouseY, a);
-            editButton.extractRenderState(g, mouseX, mouseY, a);
+            DrawCompat.widget(keyButton, g, mouseX, mouseY, a);
+            DrawCompat.widget(editButton, g, mouseX, mouseY, a);
         }
 
         @Override

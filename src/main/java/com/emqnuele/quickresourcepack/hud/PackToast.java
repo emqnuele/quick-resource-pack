@@ -1,12 +1,12 @@
 package com.emqnuele.quickresourcepack.hud;
 
+import com.emqnuele.quickresourcepack.compat.DrawCompat;
 import com.emqnuele.quickresourcepack.pack.SeamlessReload;
 import com.emqnuele.quickresourcepack.ui.Paint;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastManager;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
@@ -79,7 +79,7 @@ public final class PackToast implements Toast {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, Font font, long fullyVisibleForMs) {
-        g.blitSprite(RenderPipelines.GUI_TEXTURED, Paint.TOAST, 0, 0, width(), height());
+        g.blitSprite(DrawCompat.TEXTURED, Paint.TOAST, 0, 0, width(), height());
         int textX = 8;
         if (packId != null && !packId.isEmpty()) {
             Paint.packIcon(g, packId, 8, 8, 16, 1f);

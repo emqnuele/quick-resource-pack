@@ -5,10 +5,10 @@ Developer notes: building, testing and releasing this branch.
 ## Development Setup (Fedora/Linux)
 
 `main` is the 2.x line: one codebase that builds for Minecraft 26.1, 26.1.1,
-26.1.2, 26.2 and 26.3 with Java 25. The 1.x releases live on their own
+26.1.2, 26.2, 26.3 and 26.4 with Java 25. The 1.x releases live on their own
 branches: `mc/1.21` (maintenance for 1.21.x), `mc/26.1` and `mc/26.2`.
 
-- Java 25 for active development on Minecraft 26.3 (`./gw25`)
+- Java 25 for active development on Minecraft 26.4 (`./gw25`)
 - Java 21 only for the 1.21.x maintenance line (`./gw21`)
 
 ### 1) Install both JDKs
@@ -145,7 +145,7 @@ Run compatibility checks for the 26.x line:
 Build all patch-specific jars for Modrinth:
 
 ```bash
-./scripts/build-release-26.sh --base-version 2.0.0
+./scripts/build-release-26.sh --base-version 2.0.1 26.4
 ```
 
 This writes artifacts and manifest to:
@@ -154,21 +154,22 @@ This writes artifacts and manifest to:
 - `release/26.x/modrinth-upload.csv`
 
 Publish using the wrapper script. It reads the notes from
-`MODRINTH_RELEASE_2.0.0.md` (override with `NOTES=...`) and declares Fabric API
+`MODRINTH_RELEASE_2.0.1.md` (override with `NOTES=...`) and declares Fabric API
 as required and Mod Menu as optional:
 
 ```bash
 export MODRINTH_TOKEN="your_modrinth_api_token"
 ./scripts/publish-release-26.sh --dry-run
-./scripts/publish-release-26.sh --only 26.3 --featured
+./scripts/publish-release-26.sh --only 26.4 --featured
 ```
 
 Notes:
 
-- The current stable targets are `26.1`, `26.1.1`, `26.1.2`, `26.2`, `26.3`.
-- `26` is treated as an alias to latest known 26.x target (`26.3`) in scripts.
-- `gradle.properties` defaults to `26.3`; the release scripts override versions per target.
-- APIs that differ between minor lines live in `src/compat/<minor>/java` (e.g. `src/compat/26.1`, `src/compat/26.3`). `build.gradle` picks the folder matching `minecraft_version`, so supporting a new minor line means adding a folder there. Mixins that hook code which moved between versions live there too (`src/compat/<minor>/java/.../mixin`), under the same class names listed in `quickresourcepack.mixins.json`.
+- The current stable targets are `26.1`, `26.1.1`, `26.1.2`, `26.2`, `26.3`, `26.4`.
+- `26` is treated as an alias to latest known 26.x target (`26.4`) in scripts.
+- `gradle.properties` defaults to `26.4`; the release scripts override versions per target.
+- 26.4 dropped the mouse position and partial tick from render methods. Screens, list entries, widgets and HUD elements go through `CompatScreen`, `CompatEntry`, `CompatContainerEntry` and `DrawCompat`, so the shared code keeps one signature: override `draw` / `drawBackground` / `drawContent`, never `extractRenderState` directly.
+- APIs that differ between minor lines live in `src/compat/<minor>/java` (e.g. `src/compat/26.1`, `src/compat/26.4`). `build.gradle` picks the folder matching `minecraft_version`, so supporting a new minor line means adding a folder there. Mixins that hook code which moved between versions live there too (`src/compat/<minor>/java/.../mixin`), under the same class names listed in `quickresourcepack.mixins.json`.
 
 ### 8) Update the Modrinth project page
 

@@ -1,5 +1,6 @@
 package com.emqnuele.quickresourcepack.hud;
 
+import com.emqnuele.quickresourcepack.compat.DrawCompat;
 import com.emqnuele.quickresourcepack.config.ConfigStore;
 import com.emqnuele.quickresourcepack.core.config.QrpConfig;
 import com.emqnuele.quickresourcepack.core.config.Slot;
@@ -9,7 +10,6 @@ import com.emqnuele.quickresourcepack.pack.PackIndex;
 import com.emqnuele.quickresourcepack.ui.Paint;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Util;
 
@@ -56,7 +56,7 @@ public final class ActivePacksHud {
             Row row = rows.get(i);
             int x = right ? g.guiWidth() - (TILE + 1) * (i + 1) : 1 + (TILE + 1) * i;
             float alpha = row.on() ? 1f : 0.45f;
-            g.blitSprite(RenderPipelines.GUI_TEXTURED, Paint.EFFECT_BACKGROUND, x, y, TILE, TILE, ARGB.white(alpha));
+            g.blitSprite(DrawCompat.TEXTURED, Paint.EFFECT_BACKGROUND, x, y, TILE, TILE, ARGB.white(alpha));
             Paint.packIcon(g, row.packId(), x + 3, y + 3, 18, alpha);
         }
     }

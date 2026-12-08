@@ -1,5 +1,7 @@
 package com.emqnuele.quickresourcepack.ui;
 
+import com.emqnuele.quickresourcepack.compat.CompatScreen;
+import com.emqnuele.quickresourcepack.compat.DrawCompat;
 import com.emqnuele.quickresourcepack.compat.ScreenCompat;
 import com.emqnuele.quickresourcepack.config.ConfigStore;
 import com.emqnuele.quickresourcepack.core.config.QrpConfig;
@@ -15,10 +17,8 @@ import com.emqnuele.quickresourcepack.pack.PackSwitcher;
 import com.emqnuele.quickresourcepack.pack.SlotNames;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Util;
@@ -27,7 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public final class WheelScreen extends Screen {
+public final class WheelScreen extends CompatScreen {
     private static final long CLICK_MODE_AFTER_MS = 350;
     private static final int CENTER_ICON = 32;
 
@@ -94,7 +94,7 @@ public final class WheelScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void drawBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         extractBlurredBackground(g);
         g.fill(0, 0, width, height, ARGB.color(open * 0.45f, 0x000000));
     }
@@ -118,7 +118,7 @@ public final class WheelScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         long now = Util.getMillis();
         float dt = Math.min(0.1f, (now - lastFrame) / 1000f);
         lastFrame = now;
@@ -166,7 +166,7 @@ public final class WheelScreen extends Screen {
             Paint.hotbarSelection(g, x, y, open);
         }
         if (item.active()) {
-            g.blitSprite(RenderPipelines.GUI_TEXTURED, Paint.CHECKMARK, x + Paint.CELL - 7, y - 3, 9, 8, ARGB.white(open));
+            g.blitSprite(DrawCompat.TEXTURED, Paint.CHECKMARK, x + Paint.CELL - 7, y - 3, 9, 8, ARGB.white(open));
         }
         pose.popMatrix();
     }

@@ -1,11 +1,11 @@
 package com.emqnuele.quickresourcepack.ui;
 
 import com.emqnuele.quickresourcepack.QuickResourcePackMod;
+import com.emqnuele.quickresourcepack.compat.DrawCompat;
 import com.emqnuele.quickresourcepack.config.ConfigStore;
 import com.emqnuele.quickresourcepack.pack.PackIcons;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 
@@ -37,17 +37,17 @@ public final class Paint {
     // one cell cut from the hotbar; its own right edge is the next cell's border, so borrow the bar's outer one
     public static void hotbarCell(GuiGraphicsExtractor g, int x, int y, float alpha) {
         int color = ARGB.white(alpha);
-        g.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR, 182, 22, 0, 0, x, y, CELL - 1, CELL, color);
-        g.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR, 182, 22, 181, 0, x + CELL - 1, y, 1, CELL, color);
+        g.blitSprite(DrawCompat.TEXTURED, HOTBAR, 182, 22, 0, 0, x, y, CELL - 1, CELL, color);
+        g.blitSprite(DrawCompat.TEXTURED, HOTBAR, 182, 22, 181, 0, x + CELL - 1, y, 1, CELL, color);
     }
 
     public static void hotbarSelection(GuiGraphicsExtractor g, int cellX, int cellY, float alpha) {
-        g.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_SELECTION, cellX - 1, cellY - 1, 24, 23, ARGB.white(alpha));
+        g.blitSprite(DrawCompat.TEXTURED, HOTBAR_SELECTION, cellX - 1, cellY - 1, 24, 23, ARGB.white(alpha));
     }
 
     public static void packIcon(GuiGraphicsExtractor g, String packId, int x, int y, int size, float alpha) {
         Identifier icon = PackIcons.get(packId);
-        g.blit(RenderPipelines.GUI_TEXTURED, icon, x, y, 0, 0, size, size, size, size, ARGB.white(alpha));
+        g.blit(DrawCompat.TEXTURED, icon, x, y, 0, 0, size, size, size, size, ARGB.white(alpha));
     }
 
     public static void text(GuiGraphicsExtractor g, Font font, String text, int x, int y, int color, float alpha) {

@@ -57,7 +57,7 @@ Tell a slot when to turn on and forget about it:
 
 ## Versions
 
-**2.0** is for Minecraft **26.1 to 26.3**.
+**2.0** is for Minecraft **26.1 to 26.4**.
 Playing **1.21.x**? Version **1.1.1** is still here and still works: pick your game version on the Versions tab.
 
 Found a bug or have an idea? [Open an issue on GitHub](https://github.com/emqnuele/quick-resource-pack/issues).

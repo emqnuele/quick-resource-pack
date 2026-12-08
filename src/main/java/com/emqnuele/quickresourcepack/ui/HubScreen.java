@@ -1,5 +1,6 @@
 package com.emqnuele.quickresourcepack.ui;
 
+import com.emqnuele.quickresourcepack.compat.CompatScreen;
 import com.emqnuele.quickresourcepack.compat.ScreenCompat;
 import com.emqnuele.quickresourcepack.config.ConfigStore;
 import com.emqnuele.quickresourcepack.core.config.Slot;
@@ -16,7 +17,7 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
 
-public final class HubScreen extends Screen {
+public final class HubScreen extends CompatScreen {
     private final @Nullable Screen parent;
     private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this);
     final KeyCapture capture = new KeyCapture();
@@ -87,12 +88,21 @@ public final class HubScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
-        super.extractRenderState(g, mouseX, mouseY, a);
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+        super.draw(g, mouseX, mouseY, a);
         if (list != null && list.children().isEmpty()) {
             int cy = layout.getHeaderHeight() + layout.getContentHeight() / 2;
             g.centeredText(font, Component.translatable("qrp.hub.empty.title"), width / 2, cy - 10, Paint.WHITE);
             g.centeredText(font, Component.translatable("qrp.hub.empty.body"), width / 2, cy + 2, Paint.GRAY);
+        }
+    }
+
+    @Override
+    public void added() {
+        super.added();
+        // editors return to this same instance, and init() only runs on the first show
+        if (list != null) {
+            list.refresh();
         }
     }
 

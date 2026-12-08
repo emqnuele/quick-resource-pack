@@ -1,5 +1,7 @@
 package com.emqnuele.quickresourcepack.ui;
 
+import com.emqnuele.quickresourcepack.compat.CompatEntry;
+import com.emqnuele.quickresourcepack.compat.DrawCompat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -7,7 +9,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -99,7 +100,7 @@ final class PackList extends ObjectSelectionList<PackList.Entry> {
         return getSelected() != null ? getSelected().keyPressed(event) : super.keyPressed(event);
     }
 
-    abstract class Entry extends ObjectSelectionList.Entry<Entry> {
+    abstract class Entry extends CompatEntry<Entry> {
         @Override
         public int getWidth() {
             return super.getWidth() - (scrollable() ? scrollbarWidth() : 0);
@@ -116,7 +117,7 @@ final class PackList extends ObjectSelectionList<PackList.Entry> {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor g, int mouseX, int mouseY, boolean hovered, float a) {
+        protected void drawContent(GuiGraphicsExtractor g, int mouseX, int mouseY, boolean hovered, float a) {
             g.centeredText(font, text, getX() + getWidth() / 2, getContentYMiddle() - 9 / 2, Paint.WHITE);
         }
 
@@ -139,7 +140,7 @@ final class PackList extends ObjectSelectionList<PackList.Entry> {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor g, int mouseX, int mouseY, boolean hovered, float a) {
+        protected void drawContent(GuiGraphicsExtractor g, int mouseX, int mouseY, boolean hovered, float a) {
             int x = getContentX();
             int y = getContentY();
             if (row.broken()) {
@@ -163,17 +164,17 @@ final class PackList extends ObjectSelectionList<PackList.Entry> {
             int y = getContentY();
             g.fill(x, y, x + ICON, y + ICON, 0xA0909090);
             if (actions.canAdd(row)) {
-                g.blitSprite(RenderPipelines.GUI_TEXTURED, overIcon(relX, relY) ? SELECT_HOT : SELECT, x, y, ICON, ICON);
+                g.blitSprite(DrawCompat.TEXTURED, overIcon(relX, relY) ? SELECT_HOT : SELECT, x, y, ICON, ICON);
                 return;
             }
             if (actions.canRemove(row)) {
-                g.blitSprite(RenderPipelines.GUI_TEXTURED, overLeftHalf(relX, relY) ? UNSELECT_HOT : UNSELECT, x, y, ICON, ICON);
+                g.blitSprite(DrawCompat.TEXTURED, overLeftHalf(relX, relY) ? UNSELECT_HOT : UNSELECT, x, y, ICON, ICON);
             }
             if (actions.canMoveUp(row)) {
-                g.blitSprite(RenderPipelines.GUI_TEXTURED, overTopRight(relX, relY) ? MOVE_UP_HOT : MOVE_UP, x, y, ICON, ICON);
+                g.blitSprite(DrawCompat.TEXTURED, overTopRight(relX, relY) ? MOVE_UP_HOT : MOVE_UP, x, y, ICON, ICON);
             }
             if (actions.canMoveDown(row)) {
-                g.blitSprite(RenderPipelines.GUI_TEXTURED, overBottomRight(relX, relY) ? MOVE_DOWN_HOT : MOVE_DOWN, x, y, ICON, ICON);
+                g.blitSprite(DrawCompat.TEXTURED, overBottomRight(relX, relY) ? MOVE_DOWN_HOT : MOVE_DOWN, x, y, ICON, ICON);
             }
         }
 

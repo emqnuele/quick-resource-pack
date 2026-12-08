@@ -1,5 +1,6 @@
 package com.emqnuele.quickresourcepack.ui;
 
+import com.emqnuele.quickresourcepack.compat.CompatScreen;
 import com.emqnuele.quickresourcepack.compat.ScreenCompat;
 import com.emqnuele.quickresourcepack.config.ConfigStore;
 import com.emqnuele.quickresourcepack.core.config.QrpConfig;
@@ -16,7 +17,6 @@ import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.ConfirmScreen;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.CommonComponents;
@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-public final class SlotEditScreen extends Screen {
+public final class SlotEditScreen extends CompatScreen {
     private static final int COLUMN = 200;
     private static final int GAP = 10;
     private static final int TOP = 22;
@@ -236,7 +236,7 @@ public final class SlotEditScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         if (keyButton != null) {
             List<Component> clashes = Labels.conflicts(draft.key, draft.id);
             Component label = Labels.keyButton(draft.key, capture.isActiveFor(draft), !clashes.isEmpty());
@@ -248,7 +248,7 @@ public final class SlotEditScreen extends Screen {
             saveButton.active = draft.hasPacks();
             saveButton.setTooltip(draft.hasPacks() ? null : Tooltip.create(Component.translatable("qrp.edit.save.empty")));
         }
-        super.extractRenderState(g, mouseX, mouseY, a);
+        super.draw(g, mouseX, mouseY, a);
         g.centeredText(font, title, width / 2, 8, Paint.WHITE);
     }
 

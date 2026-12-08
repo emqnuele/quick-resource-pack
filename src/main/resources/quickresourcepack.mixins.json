@@ -8,6 +8,7 @@
         "KeyboardOverlayMixin",
         "LoadingOverlayMixin",
         "LoadingOverlayPauseMixin",
+        "LoadingOverlayRenderMixin",
         "MinecraftOverlayMixin",
         "MouseHandlerMixin",
         "MouseOverlayMixin"

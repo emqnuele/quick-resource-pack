@@ -1,5 +1,6 @@
 package com.emqnuele.quickresourcepack.ui;
 
+import com.emqnuele.quickresourcepack.compat.CompatScreen;
 import com.emqnuele.quickresourcepack.compat.ScreenCompat;
 import com.emqnuele.quickresourcepack.config.ConfigStore;
 import com.emqnuele.quickresourcepack.core.config.QrpConfig;
@@ -23,7 +24,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.Locale;
 
-public final class RuleEditScreen extends Screen {
+public final class RuleEditScreen extends CompatScreen {
     private static final int WIDTH = 310;
 
     private final Screen parent;
@@ -121,11 +122,11 @@ public final class RuleEditScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         if (saveButton != null) {
             saveButton.active = draft.isComplete();
         }
-        super.extractRenderState(g, mouseX, mouseY, a);
+        super.draw(g, mouseX, mouseY, a);
         g.centeredText(font, title, width / 2, 15, Paint.WHITE);
         int left = width / 2 - WIDTH / 2;
         List<FormattedCharSequence> lines = font.split(Component.translatable("qrp.rule.help." + triggerKey()), WIDTH);

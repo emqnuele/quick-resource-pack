@@ -7,12 +7,10 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.LoadingOverlay;
 import net.minecraft.client.gui.screens.Overlay;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.server.packs.resources.ReloadInstance;
-import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -52,20 +50,6 @@ public abstract class LoadingOverlayMixin extends Overlay implements SeamlessRel
         // fadeIn is false only for the initial load and recovery reloads, never ours
         if (fadeIn) {
             this.qrp$claim = SeamlessReload.claim(this);
-        }
-    }
-
-    @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-    private void qrp$renderSeamless(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
-        if (!qrp$isSeamless()) {
-            return;
-        }
-        ci.cancel();
-        this.currentProgress = Mth.clamp(this.currentProgress * 0.95F + this.reload.getActualProgress() * 0.05F, 0.0F, 1.0F);
-        // gui skips the screen while any overlay is set, so draw it ourselves
-        Screen screen = ScreenCompat.getScreen(this.minecraft);
-        if (screen != null) {
-            screen.extractRenderStateWithTooltipAndSubtitles(graphics, mouseX, mouseY, a);
         }
     }
 

@@ -1,5 +1,8 @@
 package com.emqnuele.quickresourcepack.ui;
 
+import com.emqnuele.quickresourcepack.compat.CompatContainerEntry;
+import com.emqnuele.quickresourcepack.compat.CompatScreen;
+import com.emqnuele.quickresourcepack.compat.DrawCompat;
 import com.emqnuele.quickresourcepack.compat.ScreenCompat;
 import com.emqnuele.quickresourcepack.config.ConfigStore;
 import com.emqnuele.quickresourcepack.core.config.QrpConfig;
@@ -26,7 +29,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.Locale;
 
-public final class RulesScreen extends Screen {
+public final class RulesScreen extends CompatScreen {
     private final Screen parent;
     private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this, 33 + 12, 33);
     private @Nullable RuleList list;
@@ -79,12 +82,21 @@ public final class RulesScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
-        super.extractRenderState(g, mouseX, mouseY, a);
+    protected void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+        super.draw(g, mouseX, mouseY, a);
         if (list != null && list.children().isEmpty()) {
             int cy = layout.getHeaderHeight() + layout.getContentHeight() / 2;
             g.centeredText(font, Component.translatable("qrp.rules.empty.title"), width / 2, cy - 10, Paint.WHITE);
             g.centeredText(font, Component.translatable("qrp.rules.empty.body"), width / 2, cy + 2, Paint.GRAY);
+        }
+    }
+
+    @Override
+    public void added() {
+        super.added();
+        // editors return to this same instance, and init() only runs on the first show
+        if (list != null) {
+            list.refresh();
         }
     }
 
@@ -96,6 +108,11 @@ public final class RulesScreen extends Screen {
     private final class RuleList extends ContainerObjectSelectionList<RuleList.Entry> {
         RuleList(Minecraft minecraft, int width, int height, int y) {
             super(minecraft, width, height, y, 24);
+            refresh();
+        }
+
+        void refresh() {
+            clearEntries();
             for (Rule rule : ConfigStore.get().rules) {
                 addEntry(new Entry(rule));
             }
@@ -106,7 +123,7 @@ public final class RulesScreen extends Screen {
             return 340;
         }
 
-        private final class Entry extends ContainerObjectSelectionList.Entry<Entry> {
+        private final class Entry extends CompatContainerEntry<Entry> {
             private final Rule rule;
             private final CycleButton<Boolean> toggle;
             private final Button edit;
@@ -124,7 +141,7 @@ public final class RulesScreen extends Screen {
             }
 
             @Override
-            public void extractContent(GuiGraphicsExtractor g, int mouseX, int mouseY, boolean hovered, float a) {
+            protected void drawContent(GuiGraphicsExtractor g, int mouseX, int mouseY, boolean hovered, float a) {
                 edit.setPosition(scrollBarX() - edit.getWidth() - 10, getContentYMiddle() - 10);
                 toggle.setPosition(edit.getX() - 5 - toggle.getWidth(), getContentYMiddle() - 10);
                 int x = getContentX();
@@ -135,8 +152,8 @@ public final class RulesScreen extends Screen {
                         .map(slot -> Component.translatable("qrp.rules.turns_on", SlotNames.of(slot)))
                         .orElse(Component.translatable("qrp.rules.no_slot"));
                 g.text(font, Paint.ellipsize(font, target.getString(), maxWidth), x, getContentY() + 11, Paint.DARK_GRAY, true);
-                toggle.extractRenderState(g, mouseX, mouseY, a);
-                edit.extractRenderState(g, mouseX, mouseY, a);
+                DrawCompat.widget(toggle, g, mouseX, mouseY, a);
+                DrawCompat.widget(edit, g, mouseX, mouseY, a);
             }
 
             @Override

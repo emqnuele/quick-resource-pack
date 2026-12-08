@@ -1,6 +1,9 @@
 package com.emqnuele.quickresourcepack.compat;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.resources.IoSupplier;
@@ -29,5 +32,14 @@ public final class PackCompat {
 
     public static void openFolder(Path path) {
         Util.getPlatform().openPath(path);
+    }
+
+    /** Takes ownership of {@code image}. */
+    public static void registerTexture(TextureManager textures, Identifier location, NativeImage image) {
+        textures.register(location, new DynamicTexture(location::toString, image));
+    }
+
+    public static void releaseTexture(TextureManager textures, Identifier location) {
+        textures.release(location);
     }
 }
